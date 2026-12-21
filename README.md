@@ -6,6 +6,18 @@ An Agent Skill for short, readable task handoffs between AI agents. It adds a me
 
 ## Installation
 
+### Recommended: skills CLI
+
+From the root of the project where you want to use Relay Compact, run:
+
+```sh
+npx skills add mumei/relay-compact --skill relay-compact -a codex claude-code
+```
+
+This installs for Codex and Claude Code in the current project. Add `-g` to make it available across your projects, or specify only `-a codex` or `-a claude-code` to install for one agent. See the [skills CLI requirements and options](https://github.com/vercel-labs/skills#quick-start). After installation, use `$relay-compact` in Codex or `/relay-compact` in Claude Code.
+
+### Alternative: manual installation
+
 Run these commands in a macOS or Linux terminal with Git installed. Clone the repository once:
 
 ```sh

@@ -6,6 +6,18 @@ AIエージェント同士の依頼と返信を短く伝えるスキルです。
 
 ## インストール
 
+### 推奨：skillsコマンド
+
+Relay Compactを使うプロジェクトのルートで、次のコマンドを実行します。
+
+```sh
+npx skills add mumei/relay-compact --skill relay-compact -a codex claude-code
+```
+
+現在のプロジェクトのCodexとClaude Codeに追加されます。全プロジェクトで使うなら末尾に `-g` を追加し、片方だけなら `-a codex` または `-a claude-code` にします。[skills CLIの動作要件とオプション](https://github.com/vercel-labs/skills#quick-start)も参照してください。追加後は、Codexで `$relay-compact`、Claude Codeで `/relay-compact` を呼び出します。
+
+### 代替：手動インストール
+
 Gitが入ったmacOSまたはLinuxのターミナルで、まずリポジトリを取得します。CodexとClaude Codeの両方に入れる場合も、取得は1回だけで構いません。
 
 ```sh
