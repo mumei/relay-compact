@@ -67,8 +67,12 @@ R0|T42|d|既存機能への影響は見つからず。キャンセル時のテ�
 
 詳しくは[スキルの仕様](skills/relay-compact/SKILL.md)と[Relay 1の例](skills/relay-compact/references/relay-1.md)を参照してください。旧書式のRelay 0も使えます。相手が未対応の場合や、自然文の方が短く明確な場合は自然文で送ります。
 
+### Relay 2
+
+双方がRelay 2に対応している場合は `Q2` と `R2` を使えます。書き込み先（`at:`）、元の依頼（`re:`）、承認記録の参照（`ok:`）、質問の下書き（`ask`）、人の判断待ち（`u`）を必要に応じて指定できます。承認の参照や引用だけで実行が許可されるわけではありません。[Relay 2の仕様と例](skills/relay-compact/references/relay-2.md)。
+
 ## 計測と検証
 
 日本語の依頼4例を `o200k_base` で測ると、本文の合計は **簡潔な自然文113、Relay 0は120、Relay 1は114トークン**でした。スキルの読み込み、ツール呼び出し、聞き返しは含みません。繰り返しの多い指示を短くする設計ですが、すべての依頼で安くなるわけではありません。長い依頼の反復やOrcaでの実通信は未検証です。
 
-Pythonの補助ツールは **Relay 0の開発・検証専用**です。テストは `skills/relay-compact/scripts` で `python3 -m unittest -v` を実行します。
+Pythonの補助ツールはRelay 0とRelay 2の書式を検証します。ベンチマークの対象はRelay 0のみです。通常のやり取りでは使いません。テストは `skills/relay-compact/scripts` で `python3 -m unittest -v` を実行します。
