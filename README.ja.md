@@ -4,9 +4,47 @@
 
 AIエージェント同士の依頼と返信を短く伝えるスキルです。今使っているメッセージ経路はそのまま。MCPサーバーの追加や、やり取りのたびに変換スクリプトを動かす必要はありません。
 
+## インストール
+
+Gitが入ったmacOSまたはLinuxのターミナルで、まずリポジトリを取得します。CodexとClaude Codeの両方に入れる場合も、取得は1回だけで構いません。
+
+```sh
+relay_src="$(mktemp -d)"
+git clone --depth 1 https://github.com/mumei/relay-compact.git "$relay_src/repo"
+```
+
+下のコマンドは、現在のユーザーの全プロジェクトで使う場合の手順です。特定のプロジェクトだけで使う場合は、そのプロジェクトのルートで実行し、1行目のパスを表の「プロジェクト限定」に置き換えてください。
+
+| Agent | 全プロジェクト | プロジェクト限定 | 呼び出し |
+| --- | --- | --- | --- |
+| Codex | `$HOME/.agents/skills/relay-compact` | `.agents/skills/relay-compact` | `$relay-compact` |
+| Claude Code | `$HOME/.claude/skills/relay-compact` | `.claude/skills/relay-compact` | `/relay-compact` |
+
+**Codex**
+
+```sh
+relay_dest="$HOME/.agents/skills/relay-compact"
+mkdir -p "$(dirname "$relay_dest")" &&
+mkdir "$relay_dest" &&
+cp -R "$relay_src/repo/skills/relay-compact/." "$relay_dest/"
+```
+
+**Claude Code**
+
+```sh
+relay_dest="$HOME/.claude/skills/relay-compact"
+mkdir -p "$(dirname "$relay_dest")" &&
+mkdir "$relay_dest" &&
+cp -R "$relay_src/repo/skills/relay-compact/." "$relay_dest/"
+```
+
+同じ名前のフォルダがあれば、上書きせずに止まります。すでに導入済みの場合は、既存の内容を確認してから更新してください。置いたフォルダの直下に `SKILL.md` があれば配置は完了です。スキルが表示されない場合は、新しいセッションを開いてください。Codex CLIでは `/skills` または `$relay-compact`、Claude Codeでは `/relay-compact` で呼び出せます。Relayでやり取りするには、送る側と受け取る側の両方に追加してください。
+
+公式ガイド：[Codexのスキル](https://learn.chatgpt.com/docs/build-skills)・[Claude Codeのスキル](https://code.claude.com/docs/en/skills)。
+
 ## 使い方
 
-[relay-compact のフォルダ](skills/relay-compact/)を、送信側と受信側の両方が読み込める Agent Skills の場所に置きます。双方が Relay 1 に対応していることを確認してから、既存のメッセージ経路で1行のテキストとして送ります。コードブロックは付けません。
+双方がRelay 1に対応していることを確認してから、既存のメッセージ経路で1行のテキストとして送ります。コードブロックは付けません。
 
 ```text
 Q1|T42|review|PR DEMO-42|!GitHubへ投稿|+既存機能への影響とテスト不足を報告

@@ -4,9 +4,47 @@
 
 An Agent Skill for short, readable task handoffs between AI agents. It adds a message format to the channel you already use. It does not require an MCP server, a runtime encoder, or a decoder.
 
+## Installation
+
+Run these commands in a macOS or Linux terminal with Git installed. Clone the repository once:
+
+```sh
+relay_src="$(mktemp -d)"
+git clone --depth 1 https://github.com/mumei/relay-compact.git "$relay_src/repo"
+```
+
+Choose an installation scope. The commands below install for the current user. To install for a single project, run the matching block from that project's root and replace the first line with the project path in the table.
+
+| Agent | Current user | One project | Invocation |
+| --- | --- | --- | --- |
+| Codex | `$HOME/.agents/skills/relay-compact` | `.agents/skills/relay-compact` | `$relay-compact` |
+| Claude Code | `$HOME/.claude/skills/relay-compact` | `.claude/skills/relay-compact` | `/relay-compact` |
+
+**Codex**
+
+```sh
+relay_dest="$HOME/.agents/skills/relay-compact"
+mkdir -p "$(dirname "$relay_dest")" &&
+mkdir "$relay_dest" &&
+cp -R "$relay_src/repo/skills/relay-compact/." "$relay_dest/"
+```
+
+**Claude Code**
+
+```sh
+relay_dest="$HOME/.claude/skills/relay-compact"
+mkdir -p "$(dirname "$relay_dest")" &&
+mkdir "$relay_dest" &&
+cp -R "$relay_src/repo/skills/relay-compact/." "$relay_dest/"
+```
+
+The commands stop rather than overwrite an existing installation. If the directory already exists, review it before replacing or updating it. The installed folder must contain `SKILL.md` directly. Start a new session if the skill does not appear. In Codex CLI, use `/skills` or type `$relay-compact`; in Claude Code, type `/relay-compact`. Install on both agents before exchanging Relay messages.
+
+See [Codex skills](https://learn.chatgpt.com/docs/build-skills) and [Claude Code skills](https://code.claude.com/docs/en/skills).
+
 ## Quick start
 
-Install or copy [the relay-compact skill directory](skills/relay-compact/) into the Agent Skills location supported by **both** agents. Use Relay 1 only after both agents agree they support it. Use the existing messaging channel and send one plain-text line, without a code fence.
+Use Relay 1 only after both agents agree they support it. Send one plain-text line over the existing messaging channel, without a code fence.
 
 ```text
 Q1|T42|review|PR DEMO-42|!post to GitHub|+report regressions and missing tests
