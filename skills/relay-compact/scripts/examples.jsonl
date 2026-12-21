@@ -1,0 +1,12 @@
+{"type":"request","id":"T42","task":"栃木県の取込件数を照合","constraints":"市町別。未登録と失敗を分ける。"}
+{"type":"reply","id":"T42","status":"done","detail":"25市町の台帳を確認。未登録は2件。"}
+{"type":"request","id":"T43","task":"請求書PDFを確認","constraints":"共有前に宛先と合計額を見る。"}
+{"type":"reply","id":"T43","status":"blocked","detail":"PDFの閲覧権限なし。担当者の承認待ち。"}
+{"type":"request","id":"T44","task":"iPhoneで購入後の残高を確認","constraints":"テスト会員を使用。本番データは使わない。"}
+{"type":"reply","id":"T44","status":"working","detail":"購入まで確認。再ログイン後の残高を確認中。"}
+{"type":"request","id":"T45","task":"日報のSNS集計を更新"}
+{"type":"reply","id":"T45","status":"accepted"}
+{"type":"request","id":"T46","task":"新旧スライドの差分をまとめる","constraints":""}
+{"type":"reply","id":"T46","status":"done","detail":""}
+{"type":"request","id":"T47","task":"見出し A|B を確認\n図はそのまま"}
+{"type":"reply","id":"T47","status":"failed","detail":"対象ファイルが未共有。再試行なし。"}
