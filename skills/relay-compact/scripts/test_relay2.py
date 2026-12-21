@@ -14,6 +14,17 @@ class Relay2Test(unittest.TestCase):
             with self.subTest(line=line):
                 self.assertEqual(encode(decode(line)), line)
 
+    def test_shortening_examples_round_trip_and_reduce_bytes(self):
+        ref = Path(__file__).resolve().parents[1] / "references" / "shortening.md"
+        rows = re.findall(r"^Q2\|.+$", ref.read_text(encoding="utf-8"), re.M)
+        self.assertEqual(len(rows), 6)
+        for before, after in zip(rows[::2], rows[1::2]):
+            with self.subTest(example=before):
+                for line in (before, after):
+                    self.assertEqual(encode(decode(line)), line)
+                self.assertEqual(before.split("|")[:3], after.split("|")[:3])
+                self.assertLess(len(after.encode("utf-8")), len(before.encode("utf-8")))
+
     def test_multiple_write_targets_and_literal_delimiters(self):
         line = r"Q2|T2|make|A\|B|at:a.md|at:b.md|re:T1|!送信"
         request = decode(line)

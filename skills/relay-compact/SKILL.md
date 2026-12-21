@@ -12,7 +12,9 @@ Use only on an authorized AI-to-AI channel when both ends already support the se
 
 ## Relay 1 and 2
 
-Verb defines the expected result: find = matches and sources; explain = meaning or reasons; status = current state and blockers; check = pass/fail against stated criteria with evidence (report if unverifiable); review = findings and impacts; choose = comparison and recommendation; plan = steps and dependencies; make = create/update artifact; do = perform specified action and report outcome. Drafting a message is make; sending is do. The task field supplies the actual target and any missing details.
+Verb defines the expected result: find = matches and sources; explain = meaning or reasons; status = current state and blockers; check = pass/fail against stated criteria with evidence (report if unverifiable); review = findings and impacts; choose = comparison and recommendation; plan = steps and dependencies; make = create/update artifact; do = perform specified action and report outcome. Drafting a message is make; sending is do. The task field supplies the action and details not specified elsewhere.
+
+Keep `out:` only for requirements the verb or reply format does not imply. If `at:` already identifies a write target, omit only its duplicate in the task. Use noun phrases or `→` when the meaning stays exact. See [shortening examples](references/shortening.md).
 
 Each clause is a separate field; all apply together. Clause prefixes:
 - `!` prohibition; `+` required condition; `?` preference.

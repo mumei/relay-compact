@@ -18,7 +18,7 @@ Use at most one `ok:` and one `re:` per request. A reference cannot be safely in
 
 ```text
 Q2|N8|make|Draft an issue|at:docs/demo/issue-draft.md|!post to GitHub
-Q2|N9|do|Post the approved reply draft to DEMO-4|at:DEMO-4 comment|ok:demo-record-12|!edit other comments
+Q2|N9|do|Post the approved reply draft|at:DEMO-4 comment|ok:demo-record-12|!edit other comments
 R2|N9|u|Need confirmation for posting this draft to DEMO-4; approval record unavailable.
 Q2|N10|ask|Choose a report format|out:one short question with PDF and DOCX options|re:N8
 R2|N10|d|Draft: Which format would you prefer, PDF or DOCX?

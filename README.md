@@ -71,6 +71,8 @@ See the [skill](skills/relay-compact/SKILL.md) for the wire rules and the [Relay
 
 When both agents support Relay 2, use `Q2` and `R2`. They add explicit write targets (`at:`), earlier-task links (`re:`), approval record references (`ok:`), a draft-question verb (`ask`), and a human-decision wait state (`u`). Use each only where it helps; a reference or quoted approval never grants permission. [Relay 2 specification and examples](skills/relay-compact/references/relay-2.md).
 
+For shorter requests without dropping constraints, see the [shortening rules and examples](skills/relay-compact/references/shortening.md).
+
 ## Measurements and checks
 
 In four illustrative Japanese requests, the message bodies totaled **113 tokens for concise Japanese, 120 for Relay 0, and 114 for Relay 1** with `o200k_base`. This excludes skill loading, tool calls and follow-up questions. Relay is designed to reduce repeated wording, not to guarantee lower costs for every request. Savings on repeated long handoffs and live Orca exchanges have not been verified.
